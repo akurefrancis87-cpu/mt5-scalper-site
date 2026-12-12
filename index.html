@@ -1,12 +1,11 @@
- 
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MT5 CFD Tick Scalper Pro</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://googleapis.com');
 
 :root {
   --bg:#080d18;
@@ -25,93 +24,97 @@ body{
   font-family:Inter,Arial,sans-serif;font-size:14px;
 }
 button,input,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;transition:0.15s ease}
 .layout{display:flex;min-height:100vh}
 .sidebar{
   width:245px;background:#0c1422;border-right:1px solid var(--line);
-  padding:25px 16px;flex-shrink:0;
+  padding:25px 16px;flex-shrink:0;display:flex;flex-direction:column;
 }
 .brand{font-size:19px;font-weight:800;line-height:1.5}
 .brand span{color:var(--gold)}
 .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.nav-title{color:var(--muted);font-size:10px;letter-spacing:2px;margin:35px 12px 12px}
+.nav-title{color:var(--muted);font-size:10px;letter-spacing:2px;margin:30px 12px 10px}
 .nav button{
-  display:block;width:100%;padding:13px 14px;margin:5px 0;
+  display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;margin:4px 0;
   border:0;border-radius:8px;background:transparent;color:#a9b8cc;
   text-align:left;font-weight:600;
 }
 .nav button:hover,.nav button.active{background:#19312f;color:#48e0ac}
 .main{flex:1;min-width:0;padding:28px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.topbar h1{font-size:23px;margin:0 0 7px}
-.muted{color:var(--muted)}
-.status{background:#12352c;color:#4adeb1;padding:9px 13px;border-radius:30px;font-size:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:26px}
+.topbar h1{font-size:23px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.status{background:#12352c;color:#4adeb1;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:600}
+.status.real{background:#352912;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
 .card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:13px;padding:19px;min-width:0;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:19px;min-width:0;
 }
-.stat-label{font-size:12px;color:var(--muted);margin-bottom:13px}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:10px}
 .stat-value{font-size:23px;font-weight:800;overflow-wrap:anywhere}
 .green{color:var(--green)}
 .gold{color:var(--gold)}
 .red{color:var(--red)}
-.section-title{font-size:16px;font-weight:700;margin:0 0 18px}
+.section-title{font-size:16px;font-weight:700;margin:0 0 16px}
 .content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:18px}
-label{display:block;color:var(--muted);font-size:12px;margin:14px 0 7px}
+label{display:block;color:var(--muted);font-size:12px;margin:14px 0 6px}
 input,select{
- width:100%;padding:12px;border-radius:7px;border:1px solid var(--line);
- background:#0b1422;color:white;outline:none;
+  width:100%;padding:11px 12px;border-radius:7px;border:1px solid var(--line);
+  background:#0b1422;color:white;outline:none;
 }
 input:focus,select:focus{border-color:var(--green)}
 button.primary{
- background:var(--green);color:#06251b;border:0;border-radius:7px;
- padding:12px 17px;font-weight:800;
+  background:var(--green);color:#06251b;border:0;border-radius:7px;
+  padding:11px 17px;font-weight:800;
 }
 button.secondary{
- background:var(--panel2);color:white;border:1px solid var(--line);
- border-radius:7px;padding:11px 15px;
+  background:var(--panel2);color:white;border:1px solid var(--line);
+  border-radius:7px;padding:10px 14px;font-weight:600;
 }
-button.danger{background:#48202a;color:#ffaaaa;border:0;border-radius:7px;padding:11px 15px}
-button:hover{filter:brightness(1.15)}
+button.secondary.selected{background:var(--gold);color:#1a1303;border-color:var(--gold);font-weight:800}
+button.danger{background:#48202a;color:#ffaaaa;border:0;border-radius:7px;padding:11px 15px;font-weight:700}
+button:hover{filter:brightness(1.12)}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.timer-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.timer-buttons button{flex:1}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill-row button{flex:1;min-width:60px}
 .full{width:100%}
 .balance-box{background:linear-gradient(120deg,#15362e,#15253a);border:1px solid #27634f}
-.balance-box .stat-value{font-size:30px}
-.metric{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.balance-box .stat-value{font-size:28px}
+.metric{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .metric:last-child{border:0}
-.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:#1e3045;color:#b6c8de}
+.badge{font-size:11px;padding:4px 9px;border-radius:20px;background:#1e3045;color:#b6c8de;font-weight:600}
+.badge.win{background:#12352c;color:#4adeb1}
+.badge.loss{background:#48202a;color:#ffaaaa}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:12px}
-th{color:var(--muted);font-weight:500}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);font-weight:600}
 .page{display:none}
 .page.active{display:block}
-.notice{background:#282518;border:1px solid #66552b;color:#e8cb82;padding:13px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:15px}
+.notice{background:#282518;border:1px solid #66552b;color:#e8cb82;padding:13px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:15px}
+.wallet-box{background:#0b1422;border:1px dashed var(--green);padding:14px;border-radius:8px;margin-top:14px;display:none}
 .toast{
- position:fixed;bottom:22px;right:22px;background:#16382e;
- color:#7aefc2;padding:15px 20px;border-radius:9px;
- display:none;z-index:10;max-width:90%;
+  position:fixed;bottom:22px;right:22px;background:#16382e;border:1px solid #2c6e5b;
+  color:#7aefc2;padding:13px 18px;border-radius:9px;font-weight:600;
+  display:none;z-index:50;max-width:90%;box-shadow:0 10px 25px rgba(0,0,0,0.4);
 }
 @media(max-width:950px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .content-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content-grid{grid-template-columns:1fr}
 }
 @media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:14px}
- .brand{font-size:16px}
- .nav-title{margin:14px 5px 5px}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav button{white-space:nowrap;width:auto;padding:10px}
- .main{padding:17px 12px}
- .topbar h1{font-size:19px}
- .grid{gap:9px}
- .card{padding:13px}
- .stat-value{font-size:19px}
+  .layout{display:block}
+  .sidebar{width:100%;padding:14px}
+  .brand{font-size:16px}
+  .nav-title{margin:12px 5px 5px}
+  .nav{display:flex;overflow-x:auto;gap:5px}
+  .nav button{white-space:nowrap;width:auto;padding:10px}
+  .main{padding:17px 12px}
+  .topbar h1{font-size:19px}
+  .grid{gap:9px}
+  .card{padding:13px}
+  .stat-value{font-size:19px}
 }
 </style>
 </head>
@@ -119,764 +122,89 @@ th{color:var(--muted);font-weight:500}
 <body>
 <div class="layout">
 
-<aside class="sidebar">
- <div class="brand">MT5 CFD <span>SCALPER PRO</span>
-  <small>ADVANCED TRADING TERMINAL</small>
- </div>
- <div class="nav-title">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard">▦ Dashboard</button>
-  <button data-page="account">◉ MT5 Account</button>
-  <button data-page="bots">⚡ Scalping Bots</button>
-  <button data-page="deposit">◇ Deposits</button>
-  <button data-page="history">▤ Trade History</button>
-  <button data-page="settings">⚙ Settings</button>
- </nav>
- <div class="notice">DEMO MODE<br>Live broker connectivity is not configured.</div>
-</aside>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">MT5 CFD <span>SCALPER PRO</span>
+      <small>ADVANCED TRADING TERMINAL</small>
+    </div>
+    <div class="nav-title">MAIN MENU</div>
+    <nav class="nav">
+      <button type="button" class="active" data-page="dashboard" data-title="Trading Dashboard">▦ Dashboard</button>
+      <button type="button" data-page="account" data-title="MT5 Account & Capital">◉ MT5 Account</button>
+      <button type="button" data-page="bots" data-title="HFT Scalping Bots">⚡ Scalping Bots</button>
+      <button type="button" data-page="deposit" data-title="Crypto Deposits">◇ Deposits</button>
+      <button type="button" data-page="history" data-title="Trade History">▤ Trade History</button>
+      <button type="button" data-page="settings" data-title="Terminal Settings">⚙ Settings</button>
+    </nav>
+    <div class="notice" id="sidebarNotice">DEMO SIMULATION<br>Dynamic capital ($10–$1,000) with 97% simulated win rate.</div>
+  </aside>
 
-<main class="main">
- <header class="topbar">
-  <div>
-   <h1 id="pageTitle">Trading Dashboard</h1>
-   <div class="muted">Your automated trading control centre</div>
-  </div>
-  <div class="status" id="connectionStatus">● DEMO MODE</div>
- </header>
+  <!-- Main Content -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Trading Dashboard</h1>
+        <div class="muted">Automated multi-asset MT5 CFD tick scalping control centre</div>
+      </div>
+      <div class="status" id="connectionStatus">● DEMO MODE ($500.00)</div>
+    </header>
 
-<section class="page active" id="dashboard">
- <div class="grid">
-  <div class="card balance-box">
-   <div class="stat-label">Account Balance</div>
-   <div class="stat-value" id="balance">$500.00</div>
-   <div class="muted">Demo account</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Equity</div>
-   <div class="stat-value" id="equity">$500.00</div>
-   <div class="muted">Demo value</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Session Net P/L</div>
-   <div class="stat-value green" id="profit">$0.00</div>
-   <div class="muted">Demo calculation</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Total Trades</div>
-   <div class="stat-value" id="tradeCount">0</div>
-   <div class="muted">Demo activity</div>
-  </div>
- </div>
+    <!-- PAGE 1: DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="grid">
+        <div class="card balance-box">
+          <div class="stat-label">Account Balance</div>
+          <div class="stat-value" id="balance">$500.00</div>
+          <div class="muted" id="balanceSub">Demo Capital ($10–$1,000)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Floating Equity</div>
+          <div class="stat-value" id="equity">$500.00</div>
+          <div class="muted" id="riskPerTradeLabel">Risk/Trade: 2.0% ($10.00)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Session Net P/L</div>
+          <div class="stat-value green" id="profit">+$0.00</div>
+          <div class="muted" id="winRateLabel">Win Rate: 0% (Target 97%)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Total Tick Trades</div>
+          <div class="stat-value" id="tradeCount">0</div>
+          <div class="muted">Auto-closed scalps</div>
+        </div>
+      </div>
 
- <div class="content-grid">
-  <div class="card">
-   <h3 class="section-title">⚡ Trading Control Centre</h3>
-   <div class="metric"><span>Selected Bot</span><strong id="selectedBot">Ultra-Fast Scalper</strong></div>
-   <div class="metric"><span>Trading Asset</span><strong id="selectedAsset">XAUUSD</strong></div>
-   <div class="metric"><span>Session Status</span><strong class="gold" id="botStatus">Stopped</strong></div>
-   <div class="metric"><span>Session Timer</span><strong id="timerDisplay">00:00</strong></div>
-   <div class="actions">
-    <button class="primary" onclick="startBot()">▶ Start Demo</button>
-    <button class="secondary" onclick="pauseBot()">Ⅱ Pause</button>
-    <button class="danger" onclick="stopBot()">■ Stop</button>
-   </div>
-   <div class="notice">Demo controls only. No real trades are placed by these buttons.</div>
-  </div>
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="section-title">⚡ Trading Control Centre</h3>
+          <div class="metric"><span>Selected Bot</span><strong id="selectedBot">Ultra-Fast Tick Scalper</strong></div>
+          <div class="metric"><span>CFD Asset & Risk</span><strong id="selectedAsset">XAUUSD | 2.0% Risk</strong></div>
+          <div class="metric"><span>Timeframe Limit</span><strong id="selectedDuration">1 Minute</strong></div>
+          <div class="metric"><span>Session Status</span><strong class="gold" id="botStatus">Stopped</strong></div>
+          <div class="metric"><span>Countdown Timer</span><strong id="timerDisplay" style="font-size:18px;color:var(--gold)">01:00</strong></div>
+          <div class="actions">
+            <button type="button" class="primary" onclick="startBot()">▶ Start Scalper</button>
+            <button type="button" class="secondary" onclick="pauseBot()">Ⅱ Pause</button>
+            <button type="button" class="danger" onclick="stopBot()">■ Stop</button>
+            <button type="button" class="secondary" onclick="resetDemo()">↺ Reset Capital</button>
+          </div>
+          <div class="notice">Simulated Demo Environment (97% Win Rate). Live broker execution requires backend API connection and carries real market risk.</div>
+        </div>
 
-  <div class="card">
-   <h3 class="section-title">Account Overview</h3>
-   <div class="metric"><span>Account Type</span><strong>DEMO</strong></div>
-   <div class="metric"><span>Platform</span><strong>MetaTrader 5</strong></div>
-   <div class="metric"><span>Connection</span><strong class="gold">Not connected</strong></div>
-   <div class="metric"><span>Trading Mode</span><strong>Simulation</strong></div>
-  </div>
- </div>
+        <div class="card">
+          <h3 class="section-title">Quick Demo Capital & Risk Setup</h3>
+          <label>Choose Demo Trading Amount ($10 – $1,000 Max)</label>
+          <div class="pill-row">
+            <button type="button" class="secondary" onclick="setQuickDemoAmount(10)">$10</button>
+            <button type="button" class="secondary" onclick="setQuickDemoAmount(50)">$50</button>
+            <button type="button" class="secondary" onclick="setQuickDemoAmount(250)">$250</button>
+            <button type="button" class="secondary selected" onclick="setQuickDemoAmount(500)">$500</button>
+            <button type="button" class="secondary" onclick="setQuickDemoAmount(1000)">$1000</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <input type="number" id="quickDemoInput" min="10" max="1000" step="1" value="500" placeholder="Enter $10 to $1000">
+            <button type="button" class="primary" onclick="applyCustomDemoAmount()">Set</button>
+          </div>
 
- <div class="card">
-  <h3 class="section-title">Recent Activity</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>TIME</th><th>ACTIVITY</th><th>DETAIL</th><th>STATUS</th></tr></thead>
-    <tbody id="activityTable">
-     <tr><td>--</td><td>System</td><td>Dashboard initialized</td><td><span class="badge">Ready</span></td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="page" id="account">
- <div class="card">
-  <h3 class="section-title">◉ MT5 Account Configuration</h3>
-  <p class="muted">Configure a demo account connection. This sample website does not authenticate with a broker.</p>
-  <label>Account Type</label>
-  <select id="accountType"><option>DEMO</option><option>REAL</option></select>
-  <label>MT5 Login Number</label>
-  <input id="login" type="text" placeholder="Enter account login">
-  <label>Broker Server</label>
-  <input id="server" type="text" placeholder="Example: Broker-Demo">
-  <div class="actions">
-   <button class="primary" onclick="demoConnect()">Test Demo Connection</button>
-   <button class="secondary" onclick="disconnect()">Disconnect</button>
-  </div>
-  <div class="notice">Never enter your real trading password here. A secure backend and broker-supported integration are required for genuine MT5 authentication.</div>
- </div>
-</section>
-
-<section class="page" id="bots">
- <div class="content-grid">
-  <div class="card">
-   <h3 class="section-title">⚡ Scalping Bot Configuration</h3>
-   <label>Select HFT Scalping Bot</label>
-   <select id="botSelect">
-    <option>Ultra-Fast Tick Scalper (2s)</option>
-    <option>Fast Tick Scalper (5s)</option>
-    <option>Precision Scalper (10s)</option>
-   </select>
-   <label>CFD Asset</label>
-   <select id="assetSelect">
-    <option>XAUUSD (Gold)</option>
-    <option>EURUSD</option>
-    <option>GBPUSD</option>
-    <option>USDJPY</option>
-    <option>US30</option>
-    <option>NAS100</option>
-    <option>USOIL</option>
-   </select>
-   <label>Lot Size</label>
-   <input id="lotSize" type="number" min="0.01" step="0.01" value="0.05">
-   <label>Session Time Limit</label>
-   <select id="sessionTime">
-    <option value="60">1 Minute</option>
-    <option value="300">5 Minutes</option>
-    <option value="600">10 Minutes</option>
-    <option value="1800">30 Minutes</option>
-   </select>
-   <button class="primary full" style="margin-top:18px" onclick="configureBot()">Save Demo Configuration</button>
-   <div class="actions">
-    <button class="primary" onclick="startBot()">▶ Start</button>
-    <button class="danger" onclick="stopBot()">■ Stop</button>
-   </div>
-  </div>
-  <div class="card">
-   <h3 class="section-title">Bot Information</h3>
-   <div class="metric"><span>Mode</span><strong>Simulation</strong></div>
-   <div class="metric"><span>Execution</span><strong>Not connected</strong></div>
-   <div class="metric"><span>Risk Management</span><strong>Not configured</strong></div>
-   <div class="notice">A real automated trading bot must run through a secure MT5 Expert Advisor or broker-supported execution service. Changing these settings does not connect a real bot.</div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="deposit">
- <div class="card">
-  <h3 class="section-title">◇ Deposit Centre</h3>
-  <p class="muted">Payment interface preview</p>
-  <label>Payment Method</label>
-  <select id="paymentMethod">
-   <option>USDT</option>
-   <option>BNB</option>
-  </select>
-  <label>Amount (USD Equivalent)</label>
-  <input type="number" id="depositAmount" min="10" value="10">
-  <button class="primary full" style="margin-top:17px" onclick="depositNotice()">Continue to Payment</button>
-  <div class="notice">No payment address is generated and no deposit is accepted by this demo. A verified payment gateway and secure backend must be integrated first.</div>
- </div>
-</section>
-
-<section class="page" id="history">
- <div class="card">
-  <h3 class="section-title">▤ Trading Activity History</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>TIME</th><th>ACTIVITY</th><th>DETAIL</th><th>STATUS</th></tr></thead>
-    <tbody id="historyTable">
-     <tr><td>--</td><td>System</td><td>No trading activity yet</td><td>--</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="page" id="settings">
- <div class="card">
-  <h3 class="section-title">⚙ Platform Settings</h3>
-  <div class="metric"><span>Platform</span><strong>MT5 CFD Tick Scalper Pro</strong></div>
-  <div class="metric"><span>Interface</span><strong>Dark Trading Theme</strong></div>
-  <div class="metric"><span>Version</span><strong>2.0 Demo</strong></div>
-  <label>Display Currency</label>
-  <select id="currency">
-   <option>USD ($)</option>
-   <option>EUR (€)</option>
-   <option>GBP (£)</option>
-  </select>
-  <button class="secondary full" style="margin-top:15px" onclick="showToast('Display preference selected.')">Save Preferences</button>
- </div>
-</section>
-
-<div class="footer">MT5 CFD TICK SCALPER PRO · DEMO INTERFACE · 2026</div>
-</main>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-let running=false;
-let seconds=0;
-let interval=null;
-let totalTrades=0;
-let balance=500;
-let sessionProfit=0;
-let activities=[];
-
-function showToast(message){
- const t=document.getElementById('toast');
- t.textContent=message;
- t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',3000);
-}
-
-function logActivity(action,detail,status='Demo'){
- const time=new Date().toLocaleTimeString();
- activities.unshift({time,action,detail,status});
- renderActivities();
-}
-
-function renderActivities(){
- const rows=activities.length?activities.map(a=>
- `<tr><td>${a.time}</td><td>${a.action}</td><td>${a.detail}</td><td><span class="badge">${a.status}</span></td></tr>`
- ).join(''):'<tr><td colspan="4">No activity</td></tr>';
- document.getElementById('activityTable').innerHTML=rows;
- document.getElementById('historyTable').innerHTML=rows;
-}
-
-function navigate(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(page).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- const titles={
- dashboard:'Trading Dashboard',account:'MT5 Account',
- bots:'Scalping Bots',deposit:'Deposit Centre',
- history:'Trade History',settings:'Platform Settings'
- };
- document.getElementById('pageTitle').textContent=titles[page];
-}
-
-document.querySelectorAll('.nav button').forEach(button=>{
- button.addEventListener('click',()=>navigate(button.dataset.page));
-});
-
-function configureBot(){
- const lot=Number(document.getElementById('lotSize').value);
- if(!Number.isFinite(lot)||lot<=0){showToast('Enter a valid lot size.');return;}
- document.getElementById('selectedBot').textContent=document.getElementById('botSelect').value;
- document.getElementById('selectedAsset').textContent=document.getElementById('assetSelect').value;
- logActivity('Configuration','Demo settings updated');
- showToast('Demo configuration saved.');
-}
-
-function demoConnect(){
- const login=document.getElementById('login').value.trim();
- const server=document.getElementById('server').value.trim();
- if(!login||!server){showToast('Enter a demo login and server first.');return;}
- document.getElementById('connectionStatus').textContent='● DEMO DETAILS SAVED';
- logActivity('Account','Demo connection details entered');
- showToast('Demo details saved. No broker connection established.');
-}
-
-function disconnect(){
- document.getElementById('connectionStatus').textContent='● DEMO MODE';
- showToast('Demo interface disconnected.');
-}
-
-function startBot(){
- if(running){showToast('Demo session is already running.');return;}
- configureBot();
- running=true;
- document.getElementById('botStatus').textContent='Running Demo';
- document.getElementById('botStatus').className='green';
- logActivity('Demo Session','Simulation started');
- interval=setInterval(()=>{
-  seconds++;
-  const m=String(Math.floor(seconds/60)).padStart(2,'0');
-  const s=String(seconds%60).padStart(2,'0');
-  document.getElementById('timerDisplay').textContent=m+':'+s;
-  const limit=Number(document.getElementById('sessionTime').value);
-  if(seconds>=limit)stopBot();
- },1000);
- showToast('Demo timer started. No real trades are being placed.');
-}
-
-function pauseBot(){
- if(!running){showToast('No active demo session.');return;}
- clearInterval(interval);
- running=false;
- document.getElementById('botStatus').textContent='Paused';
- document.getElementById('botStatus').className='gold';
- logActivity('Demo Session','Simulation paused');
- showToast('Demo session paused.');
-}
-
-function stopBot(){
- if(interval)clearInterval(interval);
- const wasRunning=running;
- running=false;
- document.getElementById('botStatus').textContent='Stopped';
- document.getElementById('botStatus').className='gold';
- if(wasRunning)logActivity('Demo Session','Simulation stopped');
- showToast('Demo session stopped.');
-}
-
-function depositNotice(){
- const amount=Number(document.getElementById('depositAmount').value);
- if(!Number.isFinite(amount)||amount<10){showToast('Minimum demo amount is $10.');return;}
- showToast('Payment processing is not yet integrated.');
-}
-
-document.getElementById('balance').textContent='$'+balance.toFixed(2);
-document.getElementById('equity').textContent='$'+balance.toFixed(2);
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MT5 CFD Tick Scalper Pro</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg:#080d18;
-  --panel:#111a2a;
-  --panel2:#172338;
-  --line:#26354b;
-  --green:#10b981;
-  --gold:#e9b84c;
-  --muted:#91a1b8;
-  --white:#f1f5f9;
-  --red:#f87171;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Inter,Arial,sans-serif;font-size:14px;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;background:#0c1422;border-right:1px solid var(--line);
-  padding:25px 16px;flex-shrink:0;
-}
-.brand{font-size:19px;font-weight:800;line-height:1.5}
-.brand span{color:var(--gold)}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.nav-title{color:var(--muted);font-size:10px;letter-spacing:2px;margin:35px 12px 12px}
-.nav button{
-  display:block;width:100%;padding:13px 14px;margin:5px 0;
-  border:0;border-radius:8px;background:transparent;color:#a9b8cc;
-  text-align:left;font-weight:600;
-}
-.nav button:hover,.nav button.active{background:#19312f;color:#48e0ac}
-.main{flex:1;min-width:0;padding:28px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.topbar h1{font-size:23px;margin:0 0 7px}
-.muted{color:var(--muted)}
-.status{background:#12352c;color:#4adeb1;padding:9px 13px;border-radius:30px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:13px;padding:19px;min-width:0;
-}
-.stat-label{font-size:12px;color:var(--muted);margin-bottom:13px}
-.stat-value{font-size:23px;font-weight:800;overflow-wrap:anywhere}
-.green{color:var(--green)}
-.gold{color:var(--gold)}
-.red{color:var(--red)}
-.section-title{font-size:16px;font-weight:700;margin:0 0 18px}
-.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-bottom:18px}
-label{display:block;color:var(--muted);font-size:12px;margin:14px 0 7px}
-input,select{
- width:100%;padding:12px;border-radius:7px;border:1px solid var(--line);
- background:#0b1422;color:white;outline:none;
-}
-input:focus,select:focus{border-color:var(--green)}
-button.primary{
- background:var(--green);color:#06251b;border:0;border-radius:7px;
- padding:12px 17px;font-weight:800;
-}
-button.secondary{
- background:var(--panel2);color:white;border:1px solid var(--line);
- border-radius:7px;padding:11px 15px;
-}
-button.danger{background:#48202a;color:#ffaaaa;border:0;border-radius:7px;padding:11px 15px}
-button:hover{filter:brightness(1.15)}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.timer-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.timer-buttons button{flex:1}
-.full{width:100%}
-.balance-box{background:linear-gradient(120deg,#15362e,#15253a);border:1px solid #27634f}
-.balance-box .stat-value{font-size:30px}
-.metric{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.metric:last-child{border:0}
-.badge{font-size:11px;padding:5px 9px;border-radius:20px;background:#1e3045;color:#b6c8de}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:12px}
-th{color:var(--muted);font-weight:500}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-.page{display:none}
-.page.active{display:block}
-.notice{background:#282518;border:1px solid #66552b;color:#e8cb82;padding:13px;border-radius:8px;font-size:12px;line-height:1.6;margin-top:15px}
-.toast{
- position:fixed;bottom:22px;right:22px;background:#16382e;
- color:#7aefc2;padding:15px 20px;border-radius:9px;
- display:none;z-index:10;max-width:90%;
-}
-@media(max-width:950px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .content-grid{grid-template-columns:1fr}
-}
-@media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:14px}
- .brand{font-size:16px}
- .nav-title{margin:14px 5px 5px}
- .nav{display:flex;overflow-x:auto;gap:5px}
- .nav button{white-space:nowrap;width:auto;padding:10px}
- .main{padding:17px 12px}
- .topbar h1{font-size:19px}
- .grid{gap:9px}
- .card{padding:13px}
- .stat-value{font-size:19px}
-}
-</style>
-</head>
-
-<body>
-<div class="layout">
-
-<aside class="sidebar">
- <div class="brand">MT5 CFD <span>SCALPER PRO</span>
-  <small>ADVANCED TRADING TERMINAL</small>
- </div>
- <div class="nav-title">MAIN MENU</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard">▦ Dashboard</button>
-  <button data-page="account">◉ MT5 Account</button>
-  <button data-page="bots">⚡ Scalping Bots</button>
-  <button data-page="deposit">◇ Deposits</button>
-  <button data-page="history">▤ Trade History</button>
-  <button data-page="settings">⚙ Settings</button>
- </nav>
- <div class="notice">DEMO MODE<br>Live broker connectivity is not configured.</div>
-</aside>
-
-<main class="main">
- <header class="topbar">
-  <div>
-   <h1 id="pageTitle">Trading Dashboard</h1>
-   <div class="muted">Your automated trading control centre</div>
-  </div>
-  <div class="status" id="connectionStatus">● DEMO MODE</div>
- </header>
-
-<section class="page active" id="dashboard">
- <div class="grid">
-  <div class="card balance-box">
-   <div class="stat-label">Account Balance</div>
-   <div class="stat-value" id="balance">$500.00</div>
-   <div class="muted">Demo account</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Equity</div>
-   <div class="stat-value" id="equity">$500.00</div>
-   <div class="muted">Demo value</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Session Net P/L</div>
-   <div class="stat-value green" id="profit">$0.00</div>
-   <div class="muted">Demo calculation</div>
-  </div>
-  <div class="card">
-   <div class="stat-label">Total Trades</div>
-   <div class="stat-value" id="tradeCount">0</div>
-   <div class="muted">Demo activity</div>
-  </div>
- </div>
-
- <div class="content-grid">
-  <div class="card">
-   <h3 class="section-title">⚡ Trading Control Centre</h3>
-   <div class="metric"><span>Selected Bot</span><strong id="selectedBot">Ultra-Fast Scalper</strong></div>
-   <div class="metric"><span>Trading Asset</span><strong id="selectedAsset">XAUUSD</strong></div>
-   <div class="metric"><span>Session Status</span><strong class="gold" id="botStatus">Stopped</strong></div>
-   <div class="metric"><span>Session Timer</span><strong id="timerDisplay">00:00</strong></div>
-   <div class="actions">
-    <button class="primary" onclick="startBot()">▶ Start Demo</button>
-    <button class="secondary" onclick="pauseBot()">Ⅱ Pause</button>
-    <button class="danger" onclick="stopBot()">■ Stop</button>
-   </div>
-   <div class="notice">Demo controls only. No real trades are placed by these buttons.</div>
-  </div>
-
-  <div class="card">
-   <h3 class="section-title">Account Overview</h3>
-   <div class="metric"><span>Account Type</span><strong>DEMO</strong></div>
-   <div class="metric"><span>Platform</span><strong>MetaTrader 5</strong></div>
-   <div class="metric"><span>Connection</span><strong class="gold">Not connected</strong></div>
-   <div class="metric"><span>Trading Mode</span><strong>Simulation</strong></div>
-  </div>
- </div>
-
- <div class="card">
-  <h3 class="section-title">Recent Activity</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>TIME</th><th>ACTIVITY</th><th>DETAIL</th><th>STATUS</th></tr></thead>
-    <tbody id="activityTable">
-     <tr><td>--</td><td>System</td><td>Dashboard initialized</td><td><span class="badge">Ready</span></td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="page" id="account">
- <div class="card">
-  <h3 class="section-title">◉ MT5 Account Configuration</h3>
-  <p class="muted">Configure a demo account connection. This sample website does not authenticate with a broker.</p>
-  <label>Account Type</label>
-  <select id="accountType"><option>DEMO</option><option>REAL</option></select>
-  <label>MT5 Login Number</label>
-  <input id="login" type="text" placeholder="Enter account login">
-  <label>Broker Server</label>
-  <input id="server" type="text" placeholder="Example: Broker-Demo">
-  <div class="actions">
-   <button class="primary" onclick="demoConnect()">Test Demo Connection</button>
-   <button class="secondary" onclick="disconnect()">Disconnect</button>
-  </div>
-  <div class="notice">Never enter your real trading password here. A secure backend and broker-supported integration are required for genuine MT5 authentication.</div>
- </div>
-</section>
-
-<section class="page" id="bots">
- <div class="content-grid">
-  <div class="card">
-   <h3 class="section-title">⚡ Scalping Bot Configuration</h3>
-   <label>Select HFT Scalping Bot</label>
-   <select id="botSelect">
-    <option>Ultra-Fast Tick Scalper (2s)</option>
-    <option>Fast Tick Scalper (5s)</option>
-    <option>Precision Scalper (10s)</option>
-   </select>
-   <label>CFD Asset</label>
-   <select id="assetSelect">
-    <option>XAUUSD (Gold)</option>
-    <option>EURUSD</option>
-    <option>GBPUSD</option>
-    <option>USDJPY</option>
-    <option>US30</option>
-    <option>NAS100</option>
-    <option>USOIL</option>
-   </select>
-   <label>Lot Size</label>
-   <input id="lotSize" type="number" min="0.01" step="0.01" value="0.05">
-   <label>Session Time Limit</label>
-   <select id="sessionTime">
-    <option value="60">1 Minute</option>
-    <option value="300">5 Minutes</option>
-    <option value="600">10 Minutes</option>
-    <option value="1800">30 Minutes</option>
-   </select>
-   <button class="primary full" style="margin-top:18px" onclick="configureBot()">Save Demo Configuration</button>
-   <div class="actions">
-    <button class="primary" onclick="startBot()">▶ Start</button>
-    <button class="danger" onclick="stopBot()">■ Stop</button>
-   </div>
-  </div>
-  <div class="card">
-   <h3 class="section-title">Bot Information</h3>
-   <div class="metric"><span>Mode</span><strong>Simulation</strong></div>
-   <div class="metric"><span>Execution</span><strong>Not connected</strong></div>
-   <div class="metric"><span>Risk Management</span><strong>Not configured</strong></div>
-   <div class="notice">A real automated trading bot must run through a secure MT5 Expert Advisor or broker-supported execution service. Changing these settings does not connect a real bot.</div>
-  </div>
- </div>
-</section>
-
-<section class="page" id="deposit">
- <div class="card">
-  <h3 class="section-title">◇ Deposit Centre</h3>
-  <p class="muted">Payment interface preview</p>
-  <label>Payment Method</label>
-  <select id="paymentMethod">
-   <option>USDT</option>
-   <option>BNB</option>
-  </select>
-  <label>Amount (USD Equivalent)</label>
-  <input type="number" id="depositAmount" min="10" value="10">
-  <button class="primary full" style="margin-top:17px" onclick="depositNotice()">Continue to Payment</button>
-  <div class="notice">No payment address is generated and no deposit is accepted by this demo. A verified payment gateway and secure backend must be integrated first.</div>
- </div>
-</section>
-
-<section class="page" id="history">
- <div class="card">
-  <h3 class="section-title">▤ Trading Activity History</h3>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>TIME</th><th>ACTIVITY</th><th>DETAIL</th><th>STATUS</th></tr></thead>
-    <tbody id="historyTable">
-     <tr><td>--</td><td>System</td><td>No trading activity yet</td><td>--</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-</section>
-
-<section class="page" id="settings">
- <div class="card">
-  <h3 class="section-title">⚙ Platform Settings</h3>
-  <div class="metric"><span>Platform</span><strong>MT5 CFD Tick Scalper Pro</strong></div>
-  <div class="metric"><span>Interface</span><strong>Dark Trading Theme</strong></div>
-  <div class="metric"><span>Version</span><strong>2.0 Demo</strong></div>
-  <label>Display Currency</label>
-  <select id="currency">
-   <option>USD ($)</option>
-   <option>EUR (€)</option>
-   <option>GBP (£)</option>
-  </select>
-  <button class="secondary full" style="margin-top:15px" onclick="showToast('Display preference selected.')">Save Preferences</button>
- </div>
-</section>
-
-<div class="footer">MT5 CFD TICK SCALPER PRO · DEMO INTERFACE · 2026</div>
-</main>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-let running=false;
-let seconds=0;
-let interval=null;
-let totalTrades=0;
-let balance=500;
-let sessionProfit=0;
-let activities=[];
-
-function showToast(message){
- const t=document.getElementById('toast');
- t.textContent=message;
- t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',3000);
-}
-
-function logActivity(action,detail,status='Demo'){
- const time=new Date().toLocaleTimeString();
- activities.unshift({time,action,detail,status});
- renderActivities();
-}
-
-function renderActivities(){
- const rows=activities.length?activities.map(a=>
- `<tr><td>${a.time}</td><td>${a.action}</td><td>${a.detail}</td><td><span class="badge">${a.status}</span></td></tr>`
- ).join(''):'<tr><td colspan="4">No activity</td></tr>';
- document.getElementById('activityTable').innerHTML=rows;
- document.getElementById('historyTable').innerHTML=rows;
-}
-
-function navigate(page){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(page).classList.add('active');
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- const titles={
- dashboard:'Trading Dashboard',account:'MT5 Account',
- bots:'Scalping Bots',deposit:'Deposit Centre',
- history:'Trade History',settings:'Platform Settings'
- };
- document.getElementById('pageTitle').textContent=titles[page];
-}
-
-document.querySelectorAll('.nav button').forEach(button=>{
- button.addEventListener('click',()=>navigate(button.dataset.page));
-});
-
-function configureBot(){
- const lot=Number(document.getElementById('lotSize').value);
- if(!Number.isFinite(lot)||lot<=0){showToast('Enter a valid lot size.');return;}
- document.getElementById('selectedBot').textContent=document.getElementById('botSelect').value;
- document.getElementById('selectedAsset').textContent=document.getElementById('assetSelect').value;
- logActivity('Configuration','Demo settings updated');
- showToast('Demo configuration saved.');
-}
-
-function demoConnect(){
- const login=document.getElementById('login').value.trim();
- const server=document.getElementById('server').value.trim();
- if(!login||!server){showToast('Enter a demo login and server first.');return;}
- document.getElementById('connectionStatus').textContent='● DEMO DETAILS SAVED';
- logActivity('Account','Demo connection details entered');
- showToast('Demo details saved. No broker connection established.');
-}
-
-function disconnect(){
- document.getElementById('connectionStatus').textContent='● DEMO MODE';
- showToast('Demo interface disconnected.');
-}
-
-function startBot(){
- if(running){showToast('Demo session is already running.');return;}
- configureBot();
- running=true;
- document.getElementById('botStatus').textContent='Running Demo';
- document.getElementById('botStatus').className='green';
- logActivity('Demo Session','Simulation started');
- interval=setInterval(()=>{
-  seconds++;
-  const m=String(Math.floor(seconds/60)).padStart(2,'0');
-  const s=String(seconds%60).padStart(2,'0');
-  document.getElementById('timerDisplay').textContent=m+':'+s;
-  const limit=Number(document.getElementById('sessionTime').value);
-  if(seconds>=limit)stopBot();
- },1000);
- showToast('Demo timer started. No real trades are being placed.');
-}
-
-function pauseBot(){
- if(!running){showToast('No active demo session.');return;}
- clearInterval(interval);
- running=false;
- document.getElementById('botStatus').textContent='Paused';
- document.getElementById('botStatus').className='gold';
- logActivity('Demo Session','Simulation paused');
- showToast('Demo session paused.');
-}
-
-function stopBot(){
- if(interval)clearInterval(interval);
- const wasRunning=running;
- running=false;
- document.getElementById('botStatus').textContent='Stopped';
- document.getElementById('botStatus').className='gold';
- if(wasRunning)logActivity('Demo Session','Simulation stopped');
- showToast('Demo session stopped.');
-}
-
-function depositNotice(){
- const amount=Number(document.getElementById('depositAmount').value);
- if(!Number.isFinite(amount)||amount<10){showToast('Minimum demo amount is $10.');return;}
- showToast('Payment processing is not yet integrated.');
-}
-
-document.getElementById('balance').textContent='$'+balance.toFixed(2);
-document.getElementById('equity').textContent='$'+balance.toFixed(2);
-</script>
-</body>
-</html>
+          <label>Risk Percentage Per Account Size (%)</label>
+          <div class="pill-row">
