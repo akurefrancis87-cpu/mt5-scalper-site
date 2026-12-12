@@ -2,158 +2,158 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MT5 CFD SCALPER PRO — Tick Scalper & Hedge Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MT5 CFD SCALPER PRO — Institutional Algorithmic Terminal</title>
 <style>
 :root{
-  --bg:#070b14;--panel:#0e1625;--panel2:#152035;--line:#22314a;
-  --green:#10b981;--gold:#eab308;--red:#ef4444;--blue:#38bdf8;
-  --muted:#8b9bb4;--white:#f1f5f9;
+  --bg:#060911;
+  --sidebar:#090e1a;
+  --panel:#0d1320;
+  --panel2:#131b2e;
+  --border:#1e293b;
+  --border-hi:#334155;
+  --gold:#eab308;
+  --gold-dim:rgba(234,179,8,.14);
+  --green:#10b981;
+  --green-dim:rgba(16,185,129,.14);
+  --red:#ef4444;
+  --red-dim:rgba(239,68,68,.14);
+  --blue:#38bdf8;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --dim:#64748b;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
-button,input,select{font:inherit}
-button{cursor:pointer;transition:.15s}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:248px;background:#0a101d;border-right:1px solid var(--line);padding:20px 14px;flex-shrink:0;display:flex;flex-direction:column}
-.brand{font-size:17px;font-weight:800;line-height:1.35}
-.brand span{color:var(--gold)}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}
-.nav-title{color:var(--muted);font-size:10px;letter-spacing:1.8px;margin:22px 10px 8px}
-.nav button{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;margin:3px 0;border:0;border-radius:8px;background:transparent;color:#9fb0c7;text-align:left;font-weight:600}
-.nav button:hover,.nav button.active{background:#162e2b;color:#34d399}
-.main{flex:1;min-width:0;padding:20px 24px}
-.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.topbar h1{font-size:19px;margin:0 0 3px}
-.muted{color:var(--muted);font-size:12px}
-.top-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill-badge{padding:7px 12px;border-radius:20px;font-size:11px;font-weight:700;background:#12332a;color:#34d399;border:1px solid #1f5748}
-.pill-badge.real{background:#332610;color:var(--gold);border-color:#5e461b}
-.pill-badge.halt{background:#3b161d;color:#fca5a5;border-color:#7f1d1d}
-.emergency-btn{background:#dc2626;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:800;font-size:11px;letter-spacing:.5px}
-.emergency-btn:hover{background:#b91c1c}
-.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
-.kpi-card{padding:12px 14px}
-.kpi-label{font-size:11px;color:var(--muted);margin-bottom:6px}
-.kpi-val{font-size:18px;font-weight:800;overflow-wrap:anywhere}
-.green{color:var(--green)}.gold{color:var(--gold)}.red{color:var(--red)}.blue{color:var(--blue)}
-.sec-title{font-size:14px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.grid-2{display:grid;grid-template-columns:1.35fr .65fr;gap:14px;margin-bottom:14px}
-.grid-equal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-label{display:block;color:var(--muted);font-size:11px;margin:10px 0 5px;font-weight:600}
-input,select{width:100%;padding:9px 11px;border-radius:7px;border:1px solid var(--line);background:#090f1c;color:#fff;outline:none}
-input:focus,select:focus{border-color:var(--green)}
-button.primary{background:var(--green);color:#042117;border:0;border-radius:7px;padding:10px 14px;font-weight:800}
-button.secondary{background:var(--panel2);color:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 12px;font-weight:600}
-button.secondary.selected{background:var(--gold);color:#171102;border-color:var(--gold);font-weight:800}
-button.danger{background:#471922;color:#fecaca;border:1px solid #7f1d1d;border-radius:7px;padding:8px 12px;font-weight:700}
-button:hover{filter:brightness(1.12)}
-.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.btn-row button{flex:1;min-width:48px}
-.metric{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
-.metric:last-child{border:0}
-.badge{font-size:10px;padding:3px 8px;border-radius:12px;background:#1b2a42;color:#cbd5e1;font-weight:700}
-.badge.buy{background:#12352c;color:#34d399}
-.badge.sell{background:#3f1922;color:#fca5a5}
-.badge.hedge{background:#382b10;color:#fde047}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);font-size:12px}
-th{color:var(--muted);font-weight:600;font-size:11px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+button:active{transform:translateY(1px)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* App Shell */
+.app{display:flex;min-height:100vh;width:100%}
+.sidebar{width:236px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;z-index:30}
+.brand{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.brand-mark{width:32px;height:32px;border-radius:7px;background:var(--gold-dim);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:14px;flex-shrink:0}
+.brand-text{font-weight:800;font-size:14px;letter-spacing:.4px;line-height:1.2}
+.brand-text span{color:var(--gold)}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+
+.nav{padding:12px 10px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-weight:600;font-size:12.5px;text-align:left}
+.nav-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.nav-btn:hover{background:var(--panel);color:var(--text)}
+.nav-btn.active{background:var(--panel2);color:var(--gold);border-color:var(--border-hi);box-shadow:inset 3px 0 0 var(--gold)}
+.nav-pill{margin-left:auto;background:var(--panel);border:1px solid var(--border);padding:1px 6px;border-radius:10px;font-size:10px;color:var(--text)}
+
+.sidebar-foot{padding:12px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.45}
+.sidebar-foot strong{color:var(--gold);display:block;margin-bottom:2px}
+
+/* Main Content */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{min-height:56px;padding:10px 20px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-left{display:flex;align-items:center;gap:12px}
+.menu-toggle{display:none;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 9px;color:var(--text)}
+.page-heading{font-size:16px;font-weight:700;letter-spacing:.2px}
+.page-sub{font-size:11px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge-status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;background:var(--panel2);border:1px solid var(--border)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.dot.gold{background:var(--gold)}
+.dot.red{background:var(--red)}
+.btn-emergency{background:var(--red);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:800;font-size:11px;letter-spacing:.4px}
+.btn-emergency:hover{background:#dc2626}
+
+/* System Telemetry Bar */
+.sysbar{padding:7px 20px;background:#080c16;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.sys-items{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sys-item{display:flex;align-items:center;gap:5px}
+.sys-item strong{color:var(--text);font-weight:600}
+
+.halt-bar{margin:12px 20px 0;padding:10px 14px;background:var(--red-dim);border:1px solid var(--red);border-radius:7px;color:#fecaca;font-weight:600;font-size:12px;display:none}
+
+.workspace{padding:16px 20px 28px;max-width:1680px;width:100%}
 .page{display:none}.page.active{display:block}
-.notice{background:#241f12;border:1px solid #594822;color:#fde68a;padding:11px 13px;border-radius:8px;font-size:11px;line-height:1.5;margin-top:12px}
-.halt-banner{background:#3b131b;border:1px solid #ef4444;color:#fecaca;padding:11px 14px;border-radius:8px;margin-bottom:14px;display:none;font-weight:600}
-.chart-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chart-box{position:relative;width:100%;height:330px;background:#060a12;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-canvas{display:block;width:100%;height:100%}
-.sym-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;margin:4px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
-.sym-chip input{width:auto;margin:0}
-.toast{position:fixed;bottom:18px;right:18px;background:#13382d;border:1px solid #286e59;color:#6ee7b7;padding:12px 16px;border-radius:8px;font-weight:600;display:none;z-index:99;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-@media(max-width:1150px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2,.grid-equal{grid-template-columns:1fr}}
-@media(max-width:680px){.layout{display:block}.sidebar{width:100%;padding:12px}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;width:auto}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:14px}}
-</style>
-</head>
-<body>
-<div class="layout">
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="brand">MT5 CFD <span>SCALPER PRO</span>
-      <small>TICK SCALPER & HEDGE ENGINE</small>
-    </div>
-    <div class="nav-title">TERMINAL MODULES</div>
-    <nav class="nav">
-      <button type="button" class="active" data-page="dashboard" data-title="Live Terminal & Chart">▦ Terminal & Chart</button>
-      <button type="button" data-page="positions" data-title="Open Positions & Baskets">◈ Open Positions (<span id="navPosCount">0</span>)</button>
-      <button type="button" data-page="engine" data-title="Hedge & Risk Parameters">⚡ Engine & Hedging</button>
-      <button type="button" data-page="markets" data-title="Multi-Market & Gold Priority">◉ Markets & Symbols</button>
-      <button type="button" data-page="account" data-title="Capital & MT5 Live Bridge">◇ Capital & MT5 Link</button>
-      <button type="button" data-page="analytics" data-title="Trade History & Analytics">▤ History & Analytics</button>
-    </nav>
-    <div class="notice" id="sideProfileNotice">
-      <strong>97% TARGET DEMO PROFILE</strong><br>
-      Single-engine tick scalper & bounded hedge basket simulator. Live mode requires MT5 EA + backend bridge.
-    </div>
-  </aside>
+/* Top Account Statistics (8 Clean Cards) */
+.stats-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px 13px;min-width:0}
+.stat-card.accent{border-color:rgba(234,179,8,.4)}
+.stat-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-val{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-sub{font-size:10.5px;color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  <!-- Main Workspace -->
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <h1 id="pageTitle">Live Terminal & Chart</h1>
-        <div class="muted">ULTRA-FAST MULTI-MARKET TICK SCALPER & HEDGE ENGINE</div>
-      </div>
-      <div class="top-badges">
-        <span class="pill-badge" id="topModeBadge">● DEMO ($500.00)</span>
-        <span class="pill-badge" id="topEngineBadge">ENGINE: STOPPED</span>
-        <button type="button" class="emergency-btn" id="btnEmergencyStop">🛑 EMERGENCY SHUTDOWN</button>
-      </div>
-    </header>
+/* Primary Dashboard Layout: ~60% Chart + ~40% Control & Market Watch */
+.dash-primary{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0;display:flex;flex-direction:column}
+.card-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-title{font-size:13px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:7px}
+.card-title .tag-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(234,179,8,.35);font-size:10px;padding:2px 6px;border-radius:4px}
 
-    <div class="halt-banner" id="haltBanner"></div>
+/* Chart Area */
+.chart-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chart-wrap{position:relative;width:100%;height:420px;min-height:340px;background:#05080f;border:1px solid var(--border);border-radius:8px;overflow:hidden;touch-action:none}
+.chart-wrap.tall{height:540px}
+.chart-wrap canvas{display:block;width:100%;height:100%}
+.chart-legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;color:var(--muted)}
 
-    <!-- KPI Strip -->
-    <div class="kpi-grid">
-      <div class="card kpi-card">
-        <div class="kpi-label">Balance / Equity</div>
-        <div class="kpi-val" id="kpiBalance">$500.00</div>
-        <div class="muted" id="kpiEquity">Eq: $500.00 | Free: $500.00</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Floating / Daily P/L</div>
-        <div class="kpi-val green" id="kpiFloating">$0.00</div>
-        <div class="muted" id="kpiPeriodPnl">Day: $0.00 | Wk: $0.00 | Mo: $0.00</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Actual Win Rate</div>
-        <div class="kpi-val gold" id="kpiWinRate">0.0%</div>
-        <div class="muted" id="kpiWinLoss">0W / 0L (Target: 97%)</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Open / Hedge Legs</div>
-        <div class="kpi-val blue" id="kpiPositions">0 / 0</div>
-        <div class="muted" id="kpiTotalTrades">Total Closed: 0</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Active Instrument</div>
-        <div class="kpi-val" id="kpiSymbol">XAUUSD</div>
-        <div class="muted" id="kpiSpread">Spread: 18 pts | Priority #1</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Bid / Ask & Latency</div>
-        <div class="kpi-val" id="kpiBidAsk" style="font-size:15px">2650.10 / 2650.28</div>
-        <div class="muted" id="kpiLatency">Latency: 14 ms | Ready</div>
-      </div>
-    </div>
+/* Forms & Controls */
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+input,select{width:100%;padding:8px 10px;background:#070b14;border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;font-size:12.5px}
+input:focus,select:focus{border-color:var(--gold)}
 
-    <!-- PAGE 1: DASHBOARD & INTERACTIVE CHART -->
-    <section class="page active" id="dashboard">
-      <div class="grid-2">
-        <!-- Custom Interactive Candlestick & Tick Chart -->
-        <div class="card">
-          <div class="chart-toolbar">
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-              <select id="chartSymbolSelect" style="width:auto;padding:6px 10px;font-weight:700"></select>
-              <div class="btn-row" style="margin:0" id="tfButtons">
-                <button type="button" class="secondary selected" data-tf="M1">M1</button>
+.btn{padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-weight:600;font-size:12px}
+.btn:hover{border-color:var(--border-hi);background:#19233b}
+.btn.active{background:var(--gold);color:#090d16;border-color:var(--gold);font-weight:800}
+.btn-start{background:var(--green);color:#031c13;border:0;font-weight:800;padding:10px 16px;font-size:13px}
+.btn-start:hover{background:#059669;color:#fff}
+.btn-pause{background:var(--panel2);border:1px solid var(--gold);color:var(--gold);font-weight:700;padding:10px 14px}
+.btn-stop{background:var(--red-dim);border:1px solid var(--red);color:#fca5a5;font-weight:700;padding:10px 14px}
+.btn-gold{background:var(--gold);color:#090d16;border:0;font-weight:800}
+
+.row-gap{display:flex;gap:6px;flex-wrap:wrap}
+.row-gap > *{flex:1;min-width:46px}
+
+.kv-list{border-top:1px solid var(--border);margin-top:10px}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.kv span{color:var(--muted)}
+
+/* Tables */
+.tbl-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;padding:9px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);background:#0a0f1c}
+td{padding:9px 10px;font-size:12px;border-bottom:1px solid var(--border)}
+tr:hover td{background:rgba(255,255,255,.02)}
+tr.gold-row td{background:rgba(234,179,8,.05)}
+
+.pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:700}
+.pill.buy{background:var(--green-dim);color:var(--green)}
+.pill.sell{background:var(--red-dim);color:var(--red)}
+.pill.hedge{background:var(--gold-dim);color:var(--gold)}
+.pill.init{background:rgba(56,189,248,.14);color:var(--blue)}
+
+.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notice-box{padding:11px 13px;border-radius:7px;background:var(--gold-dim);border:1px solid rgba(234,179,8,.35);color:#fde68a;font-size:11.5px;line-height:1.5;margin-top:12px}
+
+.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:11px 16px;border-radius:8px;font-size:12px;font-weight:600;z-index:100;display:none;box-shadow:0 12px 28px rgba(0,0,0,.6)}
+
+/* Responsive Breakpoints */
+@media(max-width:1360px){
+  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dash-primary{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .sidebar{position:fixed;left:-250px;top:0;bottom:0;transition:left .2s ease}
+  .sidebar.open{left:0}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .grid-2col{grid-template-columns:1fr}
+  .workspace{padding:12px}
+  .topbar,.sysbar{padding:10px 12px}
+}
+@media(max-width:520px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat-val{font-size:15px}
+  .chart-wrap{height:320px;min-height:280px}
+}
