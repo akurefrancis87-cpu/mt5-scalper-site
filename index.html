@@ -2,158 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MT5 CFD SCALPER PRO — Institutional Algorithmic Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT5 CFD SCALPER PRO | Institutional Terminal</title>
 <style>
-:root{
-  --bg:#060911;
-  --sidebar:#090e1a;
-  --panel:#0d1320;
-  --panel2:#131b2e;
-  --border:#1e293b;
-  --border-hi:#334155;
-  --gold:#eab308;
-  --gold-dim:rgba(234,179,8,.14);
-  --green:#10b981;
-  --green-dim:rgba(16,185,129,.14);
-  --red:#ef4444;
-  --red-dim:rgba(239,68,68,.14);
-  --blue:#38bdf8;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --dim:#64748b;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
-button:active{transform:translateY(1px)}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
+  :root {
+    --bg: #060911;
+    --panel: #0d1322;
+    --panel-alt: #131c31;
+    --border: #1e2a45;
+    --gold: #eab308;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --text: #f8fafc;
+    --muted: #8b9bb4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+  button, input, select { font: inherit; outline: none; }
+  button { cursor: pointer; transition: 0.15s ease; }
 
-/* App Shell */
-.app{display:flex;min-height:100vh;width:100%}
-.sidebar{width:236px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;z-index:30}
-.brand{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.brand-mark{width:32px;height:32px;border-radius:7px;background:var(--gold-dim);border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:14px;flex-shrink:0}
-.brand-text{font-weight:800;font-size:14px;letter-spacing:.4px;line-height:1.2}
-.brand-text span{color:var(--gold)}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+  /* Layout */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 235px;
+    background: #090e1a;
+    border-right: 1px solid var(--border);
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .brand { padding: 0 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .brand h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; }
+  .brand h2 span { color: var(--gold); }
+  .brand p { font-size: 10px; color: var(--muted); letter-spacing: 1.4px; margin-top: 2px; }
 
-.nav{padding:12px 10px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
-.nav-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font-weight:600;font-size:12.5px;text-align:left}
-.nav-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
-.nav-btn:hover{background:var(--panel);color:var(--text)}
-.nav-btn.active{background:var(--panel2);color:var(--gold);border-color:var(--border-hi);box-shadow:inset 3px 0 0 var(--gold)}
-.nav-pill{margin-left:auto;background:var(--panel);border:1px solid var(--border);padding:1px 6px;border-radius:10px;font-size:10px;color:var(--text)}
+  .nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 0; border-radius: 7px;
+    background: transparent; color: var(--muted);
+    font-weight: 600; text-align: left;
+  }
+  .nav-btn:hover { background: var(--panel); color: var(--text); }
+  .nav-btn.active { background: rgba(234, 179, 8, 0.12); color: var(--gold); border-left: 3px solid var(--gold); }
 
-.sidebar-foot{padding:12px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);line-height:1.45}
-.sidebar-foot strong{color:var(--gold);display:block;margin-bottom:2px}
+  .sys-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 14px;
+    font-size: 11px;
+  }
+  .sys-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .sys-row:last-child { margin-bottom: 0; }
 
-/* Main Content */
-.main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{min-height:56px;padding:10px 20px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top-left{display:flex;align-items:center;gap:12px}
-.menu-toggle{display:none;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 9px;color:var(--text)}
-.page-heading{font-size:16px;font-weight:700;letter-spacing:.2px}
-.page-sub{font-size:11px;color:var(--muted)}
-.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge-status{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;background:var(--panel2);border:1px solid var(--border)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.dot.gold{background:var(--gold)}
-.dot.red{background:var(--red)}
-.btn-emergency{background:var(--red);color:#fff;border:0;border-radius:6px;padding:7px 12px;font-weight:800;font-size:11px;letter-spacing:.4px}
-.btn-emergency:hover{background:#dc2626}
+  /* Main Area */
+  .main { flex: 1; min-width: 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .topbar-title h1 { font-size: 18px; font-weight: 700; }
+  .topbar-title span { font-size: 11px; color: var(--muted); }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-/* System Telemetry Bar */
-.sysbar{padding:7px 20px;background:#080c16;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-.sys-items{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.sys-item{display:flex;align-items:center;gap:5px}
-.sys-item strong{color:var(--text);font-weight:600}
+  .badge-status {
+    padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    background: rgba(16, 185, 129, 0.12); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  .badge-status.stopped { background: rgba(239, 68, 68, 0.12); color: var(--red); border-color: rgba(239, 68, 68, 0.3); }
+  .badge-status.gold { background: rgba(234, 179, 8, 0.12); color: var(--gold); border-color: rgba(234, 179, 8, 0.3); }
 
-.halt-bar{margin:12px 20px 0;padding:10px 14px;background:var(--red-dim);border:1px solid var(--red);border-radius:7px;color:#fecaca;font-weight:600;font-size:12px;display:none}
+  .btn-emergency {
+    background: var(--red); color: #fff; border: 0; padding: 7px 14px;
+    border-radius: 7px; font-weight: 800; font-size: 11px; letter-spacing: 0.4px;
+  }
+  .btn-emergency:hover { background: #dc2626; }
 
-.workspace{padding:16px 20px 28px;max-width:1680px;width:100%}
-.page{display:none}.page.active{display:block}
+  .halt-alert {
+    display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red);
+    color: #fca5a5; padding: 10px 14px; border-radius: 8px; font-weight: 600;
+  }
 
-/* Top Account Statistics (8 Clean Cards) */
-.stats-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px 13px;min-width:0}
-.stat-card.accent{border-color:rgba(234,179,8,.4)}
-.stat-lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-val{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-sub{font-size:10.5px;color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; min-width: 0;
+  }
+  .kpi-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+  .kpi-num { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-/* Primary Dashboard Layout: ~60% Chart + ~40% Control & Market Watch */
-.dash-primary{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0;display:flex;flex-direction:column}
-.card-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.card-title{font-size:13px;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;gap:7px}
-.card-title .tag-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(234,179,8,.35);font-size:10px;padding:2px 6px;border-radius:4px}
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .gold { color: var(--gold); }
+  .blue { color: var(--blue); }
 
-/* Chart Area */
-.chart-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.chart-wrap{position:relative;width:100%;height:420px;min-height:340px;background:#05080f;border:1px solid var(--border);border-radius:8px;overflow:hidden;touch-action:none}
-.chart-wrap.tall{height:540px}
-.chart-wrap canvas{display:block;width:100%;height:100%}
-.chart-legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;color:var(--muted)}
+  /* Workspace Grid (Chart 60% + Controls/Market Watch 40%) */
+  .workspace { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
 
-/* Forms & Controls */
-label{display:block;font-size:11px;color:var(--muted);margin:10px 0 4px;font-weight:600}
-input,select{width:100%;padding:8px 10px;background:#070b14;border:1px solid var(--border);border-radius:6px;color:var(--text);outline:none;font-size:12.5px}
-input:focus,select:focus{border-color:var(--gold)}
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .card-header h3 { font-size: 14px; font-weight: 700; }
 
-.btn{padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-weight:600;font-size:12px}
-.btn:hover{border-color:var(--border-hi);background:#19233b}
-.btn.active{background:var(--gold);color:#090d16;border-color:var(--gold);font-weight:800}
-.btn-start{background:var(--green);color:#031c13;border:0;font-weight:800;padding:10px 16px;font-size:13px}
-.btn-start:hover{background:#059669;color:#fff}
-.btn-pause{background:var(--panel2);border:1px solid var(--gold);color:var(--gold);font-weight:700;padding:10px 14px}
-.btn-stop{background:var(--red-dim);border:1px solid var(--red);color:#fca5a5;font-weight:700;padding:10px 14px}
-.btn-gold{background:var(--gold);color:#090d16;border:0;font-weight:800}
+  /* Chart */
+  .chart-wrap {
+    position: relative; width: 100%; height: 390px;
+    background: #05080f; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .tf-group { display: flex; gap: 4px; }
+  .tf-btn {
+    background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 5px; font-size: 11px; font-weight: 700;
+  }
+  .tf-btn.active { background: var(--gold); color: #090d16; border-color: var(--gold); }
 
-.row-gap{display:flex;gap:6px;flex-wrap:wrap}
-.row-gap > *{flex:1;min-width:46px}
+  /* Controls & Forms */
+  .ctrl-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn-start { flex: 1.4; background: var(--green); color: #041f15; border: 0; padding: 10px; border-radius: 7px; font-weight: 800; }
+  .btn-pause { flex: 1; background: var(--panel-alt); color: var(--gold); border: 1px solid var(--border); padding: 10px; border-radius: 7px; font-weight: 700; }
+  .btn-stop { flex: 1; background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.35); padding: 10px; border-radius: 7px; font-weight: 700; }
+  .btn-sec { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .btn-sec.selected { background: var(--gold); color: #090d16; border-color: var(--gold); font-weight: 800; }
 
-.kv-list{border-top:1px solid var(--border);margin-top:10px}
-.kv{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
-.kv span{color:var(--muted)}
+  .pill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
+  input, select {
+    width: 100%; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: #070b14; color: var(--text);
+  }
+  input:focus, select:focus { border-color: var(--gold); }
 
-/* Tables */
-.tbl-wrap{width:100%;overflow-x:auto}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th{text-align:left;padding:9px 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border);background:#0a0f1c}
-td{padding:9px 10px;font-size:12px;border-bottom:1px solid var(--border)}
-tr:hover td{background:rgba(255,255,255,.02)}
-tr.gold-row td{background:rgba(234,179,8,.05)}
+  /* Tables */
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+  th { color: var(--muted); font-size: 11px; font-weight: 600; }
+  tr.gold-row { background: rgba(234, 179, 8, 0.05); }
+  .tag { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+  .tag-buy { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+  .tag-sell { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+  .tag-hedge { background: rgba(234, 179, 8, 0.18); color: var(--gold); }
 
-.pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:700}
-.pill.buy{background:var(--green-dim);color:var(--green)}
-.pill.sell{background:var(--red-dim);color:var(--red)}
-.pill.hedge{background:var(--gold-dim);color:var(--gold)}
-.pill.init{background:rgba(56,189,248,.14);color:var(--blue)}
+  /* Pages */
+  .page { display: none; }
+  .page.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; background: var(--panel-alt);
+    border: 1px solid var(--gold); color: var(--text); padding: 11px 16px;
+    border-radius: 8px; font-weight: 600; display: none; z-index: 100;
+  }
 
-.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.notice-box{padding:11px 13px;border-radius:7px;background:var(--gold-dim);border:1px solid rgba(234,179,8,.35);color:#fde68a;font-size:11.5px;line-height:1.5;margin-top:12px}
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .workspace, .grid-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }
+    .nav { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+    .nav-btn { white-space: nowrap; padding: 8px 11px; }
+    .sys-box { display: none; }
+    .main { padding: 14px; }
+    .chart-wrap { height: 300px; }
+    .pill-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
 
-.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:11px 16px;border-radius:8px;font-size:12px;font-weight:600;z-index:100;display:none;box-shadow:0 12px 28px rgba(0,0,0,.6)}
+<div class="app">
+  <!-- Compact Institutional Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>MT5 CFD <span>SCALPER PRO</span></h2>
+      <p>TICK & HEDGE ENGINE</p>
+    </div>
 
-/* Responsive Breakpoints */
-@media(max-width:1360px){
-  .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .dash-primary{grid-template-columns:1fr}
-}
-@media(max-width:860px){
-  .sidebar{position:fixed;left:-250px;top:0;bottom:0;transition:left .2s ease}
-  .sidebar.open{left:0}
-  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
-  .grid-2col{grid-template-columns:1fr}
-  .workspace{padding:12px}
-  .topbar,.sysbar{padding:10px 12px}
-}
-@media(max-width:520px){
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .stat-val{font-size:15px}
-  .chart-wrap{height:320px;min-height:280px}
-}
+    <nav class="nav">
+      <button type="button" class="nav-btn active" data-tab="dashboard" data-title="Trading Dashboard">▦ Trading Dashboard</button>
+      <button type="button" class="nav-btn" data-tab="positions" data-title="Open Positions">◈ Open Positions (<span id="navOpenCnt">0</span>)</button>
+      <button type="button" class="nav-btn" data-tab="engine" data-title="Tick Scalping & Hedge Engine">⚡ Tick Scalping Engine</button>
+      <button type="button" class="nav-btn" data-tab="marketwatch" data-title="Market Watch">◉ Market Watch</button>
+      <button type="button" class="nav-btn" data-tab="capital" data-title="Capital & Risk">◇ Capital & Risk</button>
+      <button type="button" class="nav-btn" data-tab="history" data-title="Trade History">▤ Trade History</button>
+      <button type="button" class="nav-btn" data-tab="mt5" data-title="MT5 Connection">🔌 MT5 Connection</button>
+    </nav>
+
+    <!-- System Status Panel -->
+    <div class="sys-box">
+      <div class="sys-row"><span class="muted">Mode</span><strong class="gold" id="sysMode">DEMO (97% Profile)</strong></div>
+      <div class="sys-row"><span class="muted">Engine</span><strong class="red" id="sysEngine">STOPPED</strong></div>
+      <div class="sys-row"><span class="muted">Market Feed</span><strong class="green">LIVE TICKS</strong></div>
+      <div class="sys-row"><span class="muted">Latency</span><strong id="sysLatency">11 ms</strong></div>
+      <div class="sys-row"><span class="muted">Last Tick</span><strong id="sysLastTick">--:--:--</strong></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
